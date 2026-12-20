@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.uvprojx text eol=crlf
+*.uvoptx  text eol=crlf
+*.axf     binary
+*.hex     binary
+*.bin     binary
+*.o       binary
+*.d       binary
+*.docx binary
+*.doc  binary
+*.xlsx binary
+*.pdf  binary

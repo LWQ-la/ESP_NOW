@@ -1,0 +1,80 @@
+# ============================================
+# STM32 + Keil MDK 工程 .gitignore
+# ============================================
+
+# ---------- 1. Keil 编译产物（禁止入库） ----------
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.htm
+*.build_log.htm
+
+# ---------- 2. 编译中间文件 ----------
+*.o
+*.obj
+*.d
+*.crf
+*.lst
+*.dep
+*.lnp
+*.i
+*.iex
+*.sct
+*.plg
+*.scvd
+
+# ---------- 3. Keil 输出目录 ----------
+Objects/
+Listings/
+DebugConfig/
+Output/
+build/
+Debug/
+Release/
+
+# ---------- 4. Keil 用户/界面配置（本地私有） ----------
+*.uvguix.*
+*.uvgui.*
+*.uvoptx
+*.uvmpw
+*.uvprojx.user
+*.dbgconf
+*.ini
+*.log
+*.bak
+*~
+*.tmp
+*.swp
+
+# ---------- 5. 调试器 / 仿真相关 ----------
+JLinkLog.txt
+JLinkSettings.ini
+*.jlink
+*.cdb
+*.tracespec
+*.mem
+
+# ---------- 6. IDE / 编辑器杂项 ----------
+.vscode/
+.idea/
+*.code-workspace
+.cproject
+.project
+.settings/
+*.launch
+
+# ---------- 7. 操作系统垃圾文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---------- 8. 必须保留（白名单，防止误伤） ----------
+!*.uvprojx
+!*.c
+!*.h
+!*.s
+!*.a
+!*.lib
