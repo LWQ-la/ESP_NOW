@@ -1,10 +1,15 @@
 #include "dma.h"
 
 static volatile uint8_t s_tx_busy = 0u;
+static uint16_t s_rx_size = 0u;
 
 void DMA1_USART1_Init(uint8_t *rx_buffer, uint16_t rx_size)
 {
     DMA_InitTypeDef d;
+
+    if (rx_buffer == 0 || rx_size == 0u) return;
+    s_rx_size = rx_size;
+    s_tx_busy = 0u;
 
     RCC_AHBPeriphClockCmd(RCC_AHBPeriph_DMA1, ENABLE);
 
@@ -47,7 +52,8 @@ void DMA1_USART1_Init(uint8_t *rx_buffer, uint16_t rx_size)
 
 uint16_t DMA1_USART1_RxPosition(void)
 {
-    return (uint16_t)(DMA_USART1_RX_SIZE - DMA_GetCurrDataCounter(DMA1_Channel5));
+    if (s_rx_size == 0u) return 0u;
+    return (uint16_t)(s_rx_size - DMA_GetCurrDataCounter(DMA1_Channel5));
 }
 
 void DMA1_USART1_TxStart(const uint8_t *data, uint16_t length)

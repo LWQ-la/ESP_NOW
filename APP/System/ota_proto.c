@@ -72,7 +72,7 @@ static void parser_byte(uint8_t b)
         if (s_rx[2] == OTA_PROTO_VERSION && got == calc) {
             uint8_t cmd = s_rx[3];
             uint16_t seq = (uint16_t)s_rx[4] | ((uint16_t)s_rx[5] << 8);
-            if (cmd == OTA_CMD_ACK && len >= 2u) {
+            if (cmd == OTA_CMD_ACK && len == 2u) {
                 if (s_waiting_ack && seq == s_wait_seq && s_rx[8] == s_wait_cmd) {
                     s_ack_status = s_rx[9]; s_ack_received = 1;
                 }
@@ -113,8 +113,9 @@ uint8_t OTA_SendRequest(uint8_t command, uint16_t sequence, const uint8_t *paylo
 
 uint8_t OTA_WaitAck(uint16_t timeout_ms, uint8_t retry_count, uint8_t *status)
 {
-    uint8_t attempt;
-    for (attempt = 0; attempt <= retry_count; attempt++) {
+    uint16_t attempt;
+    uint16_t attempts = (uint16_t)retry_count + 1u;
+    for (attempt = 0u; attempt < attempts; ++attempt) {
         uint16_t t;
         if (attempt) {
             while (USART1_TxBusy()) { }

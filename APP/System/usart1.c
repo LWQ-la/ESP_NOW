@@ -9,6 +9,7 @@ void USART1_Init(uint32_t baudrate)
     GPIO_InitTypeDef gpio;
     USART_InitTypeDef usart;
 
+    s_rx_read_pos = 0u;
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA | RCC_APB2Periph_USART1, ENABLE);
 
     /* PA9 = USART1_TX, alternate-function push-pull */

@@ -661,6 +661,16 @@
               <FilePath>.\System\ota_proto.h</FilePath>
             </File>
             <File>
+              <FileName>ota_service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\System\ota_service.c</FilePath>
+            </File>
+            <File>
+              <FileName>ota_service.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\System\ota_service.h</FilePath>
+            </File>
+            <File>
               <FileName>ota_storage.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\System\ota_storage.c</FilePath>

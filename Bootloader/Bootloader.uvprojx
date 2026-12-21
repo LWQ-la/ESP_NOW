@@ -641,16 +641,6 @@
           <GroupName>System</GroupName>
           <Files>
             <File>
-              <FileName>dma.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\System\dma.c</FilePath>
-            </File>
-            <File>
-              <FileName>dma.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\System\dma.h</FilePath>
-            </File>
-            <File>
               <FileName>jump.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\System\jump.c</FilePath>
@@ -669,16 +659,6 @@
               <FileName>ota_installer.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\System\ota_installer.h</FilePath>
-            </File>
-            <File>
-              <FileName>usart1.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\System\usart1.c</FilePath>
-            </File>
-            <File>
-              <FileName>usart1.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\System\usart1.h</FilePath>
             </File>
             <File>
               <FileName>w25q64.c</FileName>
